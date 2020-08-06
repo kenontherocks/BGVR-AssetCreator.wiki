@@ -1,5 +1,5 @@
 # Getting Setup
-This is a super bare-bones instruction on how to create a custom ship, more documentation to come.
+This is a super bare-bones instruction on how to create a custom ship, more documentation to come. This assumes some basic familiarity with the Unity Editor.
 
 ### 1) Download the BGVR-AssetsCreator.zip
 https://github.com/kenontherocks/BGVR-AssetCreator/blob/master/BGVR-AssetCreator.zip
@@ -30,13 +30,63 @@ Drag your model file from /workspace/yournewship into the edit prefab scene, pre
 
 The prefab structure looks like this:
 ROOT (yournewship) = this contains the ship stats script and all the colliders.
-- body = container for your model, needs to be positioned, rotated and scaled to 0,0,0.
- - yourmodelgoeshere = drag your model into this location as a child of body
-- bridgeplaceholder = this is a placeholder object to represent where the bridge will be attached
-- engineflare = this is the parent object for the engine flares, this holds the audio clip and source for the engine noise
- - engineflares1 = there will be multiple flares here, see /default assets for stock flares
-- weaponsetup = this is the parent object for holding all the component and weapon placeholders
- - turret1 = there will be multiple placeholder objects here, they all contain a place holder script to record what type of component this will be replaced with
+* body = container for your model, needs to be positioned, rotated and scaled to 0,0,0.
+  * yourmodelgoeshere = drag your model into this location as a child of body
+* bridgeplaceholder = this is a placeholder object to represent where the bridge will be attached
+* engineflare = this is the parent object for the engine flares, this holds the audio clip and source for the engine noise
+  * engineflares1 = there will be multiple flares here, see /default assets for stock flares
+  * engineflares2
+* weaponsetup = this is the parent object for holding all the component and weapon placeholders
+  * turret1 = there will be multiple placeholder objects here, they all contain a place holder script to record what type of component this will be replaced with
+  * turret2
+  * turret3
+  * engine
+
+### 5) Size up your model
+Find out how long your ship is supposed to be, each unit within Unity is 1 meter. For example, the Recusant destroyer is 1187m long. Create a new cube in the root of the hierarchy (Right-click in the object list window, 3d Object -> Cube), then center it and change its Z-axis to the target length. You can use this cube as a measuring stick. Now scale your model inside of "body" to the appropriate scale and position so that it's center of gravity lines up with the center of the measuring cube. You can change the position, rotation, and scale of anything inside of "body" but not "body" itself.
+
+### 6) Position your engine flares
+Reposition the "engineflare" object to be the center of where the engine noise would come from. Then the individual particle flares can be positioned as needed. There is a script on each flare to scale the effect. Also, see /default assets for other types of flares and the default engine noise. Create/clone as needed.
+
+### 7) Position the bridgeplaceholder
+Position the "bridgeplaceholder" where the bridge would be attached. Its best to place it a bit forward and above of where it would actually be since you do not want the bridge to be attached inside the model (unless the ship model does not have any inward facing polys).
+
+### 8) Setup weapons and components
+Copy/delete and reposition the ship components within "weaponsetup". Each placeholder has a script that defines what kind of slot this is, its firing arc if it is a turret and replacement sound effects. Weapons can be oriented in any direction/orientation and that would be its starting zero arc position. Use the default equipment to select the weapon that starts in this slot when spawned, otherwise, it will be empty until a user configs it. Must be the exact proper name that appears in the default in-game Equipment select list. Comprehensive list to come. Custom weapons also in the future.
+
+### 9) Link your placeholders and fill out the ship stats
+In the root object, there is a ShipStats component that will need to be filled out. Hover over each of the variable names for a tooltip of requirements. Link the engineflare, bridgeplaceholder, weaponsetup, and body to the corresponding variables by dragging and dropping the object from the hierarchy list into the inspector slot.
+
+### 10) Add box colliders
+In the root there will be several box collider unity components. Delete/add/edit them to line up with the general profile of your ship model. Only use box colliders. They don't have to be super accurate, the general shape will be fine.
+
+### 11) Save your ship prefab
+The prefab exit window should be a save button or just hit CTRL+S. Exit out of prefab exit mode by clicking the back arrow above the root of your prefab hierarchy window.
+
+### 12) Setup your asset bundle
+Select your new prefab in the file browser under /prefabs. In the preview window (default lower right) you will see your ship and at the bottom will be a dropdown labeled AssetBundle [None]. Click the dropdown and select New Asset Bundle and enter in asset pack name of your new ship. Sometimes it gets stuck after you create a new one and you need to click out and back in order to type. Once you have given a name, you can now assign your prefab to that asset bundle. Assign all your custom media (ship model, textures, sound fx) to this asset bundle by selecting it in the file browser and using the same dropdown to pick the new bundle.
+
+### 13) Set your export path
+Under /Editor, you will find a script called BGVR_Asset_Builder.cs, edit this file with any text editor. You will see a line that reads:
+BuildPipeline.BuildAssetBundles(@"C:\Users\[YOURUSER]\AppData\LocalLow\SpaceOwl Games\BattleGroupVR\customassets", BuildAssetBundleOptions.ChunkBasedCompression, BuildTarget.StandaloneWindows64);
+Change the [YOURUSER] to your computer user if you want to use the default path. You will need to create the /customassets folder within your BattleGroupVR directory. Save this file with the new export path.
+
+### 14) Export your asset bundle
+In the Unity Editor, under Assets menu, at the bottom will be "Export BGVR Asset Bundle", click that. Check your .../BattleGroupVR/customassets folder for the new files. It will also export the example ships since they exist as asset bundles in this project, you can remove those asset bundles from the asset dropdown when comfortable. Each asset bundle will create two files, the asset bundle itself which looks just like a file named after it with no extension, and a manifest file. Take these two files and put them in a folder. So you should have:
+...SpaceOwl Games\BattleGroupVR\customassets\yourship\yourshipassetbundle
+...SpaceOwl Games\BattleGroupVR\customassets\yourship\yourshipassetbundle.manifest
+Anything not within a folder just in the root of /customassets will not be loaded.
+
+# Loading Your Ship In Game
+Now that you have exported your asset bundle to the correct path, time to fire up the game and see if this works
+
+### 1) Start up BattleGroupVR
+### 2) Start a Skirmish editor
+### 3) Above the ship list will be a button called "custom", click this
+### 4) If you did everything correct, your ships will appear as items to select like any other ship
+### 5) Configure them and place them on the map and the rest is as usual.
+
+Note: No asset thumbnail preview yet. Custom ship configuration not tested. Saving custom ships in Skirmish currently broken.
 
 
 
