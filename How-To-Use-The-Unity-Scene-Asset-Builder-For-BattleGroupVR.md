@@ -20,13 +20,13 @@ In these examples, I got them off SketchFab: https://sketchfab.com/3d-models/rec
 You will need to make sure the model format is in something Unity can accept, this is FBX, OBJ or 3DS usually.
 
 ### 2) Bring the model into Unity along with all of its textures
-Unzip the model pack, and copy all the contents into the /workspace folder within the project, you can create a new folder there for this specific ship. Make sure the textures are copied as well.
+Unzip the model pack, and copy all the contents into the /workspace folder within the project, you can create a new folder there for this specific ship. Make sure the textures are copied as well. Create a new material (Universal Render Pipeline/Lit) and attach the base texture, normal maps, emissions if it has any to the new material.
 
 ### 3) Use one of the premade ships as a template
 Go to /prefabs folder and duplicate one of the ships (CTRL+D) and rename it to your new ship. Then double-click on this new clone to open it up for editing.
 
 ### 4) Load your model into the new prefab
-Drag your model file from /workspace/yournewship into the edit prefab scene, preferably at the bottom of the hierarchy in the root.
+Drag your model file from /workspace/yournewship into the edit prefab scene, preferably at the bottom of the hierarchy in the root. Attach your new material to the model.
 
 The prefab structure looks like this:
 ROOT (yournewship) = this contains the ship stats script and all the colliders.
