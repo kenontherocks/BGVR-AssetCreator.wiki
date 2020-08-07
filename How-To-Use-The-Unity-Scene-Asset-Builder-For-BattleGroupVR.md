@@ -2,9 +2,9 @@
 This is a super bare-bones instruction on how to create a custom ship, more documentation to come. This assumes some basic familiarity with the Unity Editor.
 
 ### 1) Download the BGVR-AssetsCreator.zip
-https://github.com/kenontherocks/BGVR-AssetCreator/blob/master/BGVR-AssetCreator.zip
+https://github.com/kenontherocks/BGVR-AssetCreator/archive/master.zip
 
-### 2) Download and install Unity 2019.3 or later
+### 2) Download and install Unity 2019.3
 https://unity3d.com/get-unity/download/archive
 
 ### 3) Unzip the BGVR-AssetsCreator into a folder of your choice
@@ -83,10 +83,24 @@ Now that you have exported your asset bundle to the correct path, time to fire u
 ### 1) Start up BattleGroupVR
 ### 2) Start a Skirmish editor
 ### 3) Above the ship list will be a button called "custom", click this
-### 4) If you did everything correct, your ships will appear as items to select like any other ship
+### 4) If you did everything correctly, your ships will appear as items to select like any other ship
 ### 5) Configure them and place them on the map and the rest is as usual.
 
 Note: No asset thumbnail preview yet. Custom ship configuration not tested. Saving custom ships in Skirmish currently broken.
 
 
+# Troubleshooting - this ain't working, wtf
+Here are some things to check if something is not working right.
+
+### My model is pink in the editor, wtf
+Make sure Unity is using the Universal Render Pipeline and all the materials are upgraded:
+Unity 2019.3:
+edit -> project settings -> graphics -> scriptable render pipeline settings - make sure the URP asset is assigned, if not create one.
+edit -> render settings -> universal pipeline -> upgrade all project materials to URP
+
+### My model is pink in the game, wtf
+It's either missing materials or the shader for the materials is not URP. Make sure all the textures and materials used are part of the asset bundle and make sure all materials are using Universal Render Pipeline / Lit shader.
+
+### My turrets are not touching the model, wtf
+Turret base will spawn exactly where the center of the placeholder object is so it may be a scale or rotation issue
 
