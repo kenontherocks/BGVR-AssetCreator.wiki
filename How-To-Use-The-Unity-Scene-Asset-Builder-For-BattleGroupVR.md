@@ -1,0 +1,106 @@
+# Getting Setup
+This is a super bare-bones instruction on how to create a custom ship, more documentation to come. This assumes some basic familiarity with the Unity Editor.
+
+### 1) Download the BGVR-AssetsCreator.zip
+https://github.com/kenontherocks/BGVR-AssetCreator/archive/master.zip
+
+### 2) Download and install Unity 2019.3
+https://unity3d.com/get-unity/download/archive
+
+### 3) Unzip the BGVR-AssetsCreator into a folder of your choice
+### 4) Open the project in Unity
+
+In the default project, there are two examples (munificent frigate and recusant destroyer from Star Wars) found under /prefabs. The goal of this scene is to set up ship models and input the information needed to then bundle them into a Unity Asset Bundle to be opened by BattleGroupVR.
+
+# Setting Up Your First Ship
+A ship is currently made up of a 3D model, a material that contains the textures, engine particle flares, placeholder objects for bridge and weapons/components, and a general information unity script for the ship's stats.
+
+### 1) Download a model from somewhere
+In these examples, I got them off SketchFab: https://sketchfab.com/3d-models/recusant-class-destroyer-bc9b60e91bfd4dc5bf73c86940c8ca8e
+You will need to make sure the model format is in something Unity can accept, this is FBX, OBJ or 3DS usually.
+
+### 2) Bring the model into Unity along with all of its textures
+Unzip the model pack, and copy all the contents into the /workspace folder within the project, you can create a new folder there for this specific ship. Make sure the textures are copied as well. Create a new material (Universal Render Pipeline/Lit) and attach the base texture, normal maps, emissions if it has any to the new material.
+
+### 3) Use one of the premade ships as a template
+Go to /prefabs folder and duplicate one of the ships (CTRL+D) and rename it to your new ship. Then double-click on this new clone to open it up for editing.
+
+### 4) Load your model into the new prefab
+Drag your model file from /workspace/yournewship into the edit prefab scene, preferably at the bottom of the hierarchy in the root. Attach your new material to the model.
+
+The prefab structure looks like this:
+ROOT (yournewship) = this contains the ship stats script and all the colliders.
+* body = container for your model, needs to be positioned, rotated and scaled to 0,0,0.
+  * yourmodelgoeshere = drag your model into this location as a child of body
+* bridgeplaceholder = this is a placeholder object to represent where the bridge will be attached
+* engineflare = this is the parent object for the engine flares, this holds the audio clip and source for the engine noise
+  * engineflares1 = there will be multiple flares here, see /default assets for stock flares
+  * engineflares2
+* weaponsetup = this is the parent object for holding all the component and weapon placeholders
+  * turret1 = there will be multiple placeholder objects here, they all contain a place holder script to record what type of component this will be replaced with
+  * turret2
+  * turret3
+  * engine
+
+### 5) Size up your model
+Find out how long your ship is supposed to be, each unit within Unity is 1 meter. For example, the Recusant destroyer is 1187m long. Create a new cube in the root of the hierarchy (Right-click in the object list window, 3d Object -> Cube), then center it and change its Z-axis to the target length. You can use this cube as a measuring stick. Now scale your model inside of "body" to the appropriate scale and position so that it's center of gravity lines up with the center of the measuring cube. You can change the position, rotation, and scale of anything inside of "body" but not "body" itself.
+
+### 6) Position your engine flares
+Reposition the "engineflare" object to be the center of where the engine noise would come from. Then the individual particle flares can be positioned as needed. There is a script on each flare to scale the effect. Also, see /default assets for other types of flares and the default engine noise. Create/clone as needed.
+
+### 7) Position the bridgeplaceholder
+Position the "bridgeplaceholder" where the bridge would be attached. Its best to place it a bit forward and above of where it would actually be since you do not want the bridge to be attached inside the model (unless the ship model does not have any inward facing polys).
+
+### 8) Setup weapons and components
+Copy/delete and reposition the ship components within "weaponsetup". Each placeholder has a script that defines what kind of slot this is, its firing arc if it is a turret and replacement sound effects. Weapons can be oriented in any direction/orientation and that would be its starting zero arc position. Use the default equipment to select the weapon that starts in this slot when spawned, otherwise, it will be empty until a user configs it. Must be the exact proper name that appears in the default in-game Equipment select list. Comprehensive list to come. Custom weapons also in the future.
+
+### 9) Link your placeholders and fill out the ship stats
+In the root object, there is a ShipStats component that will need to be filled out. Hover over each of the variable names for a tooltip of requirements. Link the engineflare, bridgeplaceholder, weaponsetup, and body to the corresponding variables by dragging and dropping the object from the hierarchy list into the inspector slot.
+
+### 10) Add box colliders
+In the root there will be several box collider unity components. Delete/add/edit them to line up with the general profile of your ship model. Only use box colliders. They don't have to be super accurate, the general shape will be fine.
+
+### 11) Save your ship prefab
+The prefab exit window should be a save button or just hit CTRL+S. Exit out of prefab exit mode by clicking the back arrow above the root of your prefab hierarchy window.
+
+### 12) Setup your asset bundle
+Select your new prefab in the file browser under /prefabs. In the preview window (default lower right) you will see your ship and at the bottom will be a dropdown labeled AssetBundle [None]. Click the dropdown and select New Asset Bundle and enter in asset pack name of your new ship. Sometimes it gets stuck after you create a new one and you need to click out and back in order to type. Once you have given a name, you can now assign your prefab to that asset bundle. Assign all your custom media (ship model, textures, sound fx) to this asset bundle by selecting it in the file browser and using the same dropdown to pick the new bundle.
+
+### 13) Set your export path
+Under /Editor, you will find a script called BGVR_Asset_Builder.cs, edit this file with any text editor. You will see a line that reads:
+BuildPipeline.BuildAssetBundles(@"C:\Users\[YOURUSER]\AppData\LocalLow\SpaceOwl Games\BattleGroupVR\customassets", BuildAssetBundleOptions.ChunkBasedCompression, BuildTarget.StandaloneWindows64);
+Change the [YOURUSER] to your computer user if you want to use the default path. You will need to create the /customassets folder within your BattleGroupVR directory. Save this file with the new export path.
+
+### 14) Export your asset bundle
+In the Unity Editor, under Assets menu, at the bottom will be "Export BGVR Asset Bundle", click that. Check your .../BattleGroupVR/customassets folder for the new files. It will also export the example ships since they exist as asset bundles in this project, you can remove those asset bundles from the asset dropdown when comfortable. Each asset bundle will create two files, the asset bundle itself which looks just like a file named after it with no extension, and a manifest file. Take these two files and put them in a folder. So you should have:
+...SpaceOwl Games\BattleGroupVR\customassets\yourship\yourshipassetbundle
+...SpaceOwl Games\BattleGroupVR\customassets\yourship\yourshipassetbundle.manifest
+Anything not within a folder just in the root of /customassets will not be loaded.
+
+# Loading Your Ship In Game
+Now that you have exported your asset bundle to the correct path, time to fire up the game and see if this works
+
+### 1) Start up BattleGroupVR
+### 2) Start a Skirmish editor
+### 3) Above the ship list will be a button called "custom", click this
+### 4) If you did everything correctly, your ships will appear as items to select like any other ship
+### 5) Configure them and place them on the map and the rest is as usual.
+
+Note: No asset thumbnail preview yet. Custom ship configuration not tested. Saving custom ships in Skirmish currently broken.
+
+
+# Troubleshooting - this ain't working, wtf
+Here are some things to check if something is not working right.
+
+### My model is pink in the editor, wtf
+Make sure Unity is using the Universal Render Pipeline and all the materials are upgraded:
+Unity 2019.3:
+edit -> project settings -> graphics -> scriptable render pipeline settings - make sure the URP asset is assigned, if not create one.
+edit -> render settings -> universal pipeline -> upgrade all project materials to URP
+
+### My model is pink in the game, wtf
+It's either missing materials or the shader for the materials is not URP. Make sure all the textures and materials used are part of the asset bundle and make sure all materials are using Universal Render Pipeline / Lit shader.
+
+### My turrets are not touching the model, wtf
+Turret base will spawn exactly where the center of the placeholder object is so it may be a scale or rotation issue
+
