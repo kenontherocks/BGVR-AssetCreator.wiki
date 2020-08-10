@@ -74,7 +74,7 @@ Copy/delete and reposition the ship components within "weaponsetup". Each placeh
 
 ### 9) Link your placeholders and fill out the ship stats
 ![](http://battlegroupvr.com/files/9linkup.jpg)
-In the root object, there is a ShipStats component that will need to be filled out. Hover over each of the variable names for a tooltip of requirements. Link the engineflare, bridgeplaceholder, weaponsetup, and body to the corresponding variables by dragging and dropping the object from the hierarchy list into the inspector slot.
+In the root object, there is a ShipStats component that will need to be filled out. Hover over each of the variable names for a tooltip of requirements. Link the engineflare, bridgeplaceholder, weaponsetup, and body to the corresponding variables by dragging and dropping the object from the hierarchy list into the inspector slot. **The shipClass must be named the same as your Asset Bundle package.** So if your shipclass="recusantdestroyer", then your asset bundle will also be named "recusantdestroyer".
 
 ### 10) Add box colliders
 ![](http://battlegroupvr.com/files/10setupcolliders.jpg)
@@ -86,13 +86,13 @@ The prefab exit window should be a save button or just hit CTRL+S. Exit out of p
 
 ### 12) Preview Screenshot
 ![](http://battlegroupvr.com/files/12screenshot.jpg)
-Take a screenshot of your new ship to use as the preview image, it should be less the 1MB, PNG and square. There is a script in the "screenshot camera" in Ship Setup Scene that kinda does this but it's not very good. It should be named yourasset-preview.png and be placed next to your final asset bundle file.
+Take a screenshot of your new ship to use as the preview image, it should be less the 1MB, PNG and square. There is a script in the "screenshot camera" in Ship Setup Scene that kinda does this but it's not very good. **It must be named preview-[yourassetname].png and be placed next to your final asset bundle file.** Example: preview-recusantdestroyer.png
 
 ### 13) Setup your asset bundle
 ![](http://battlegroupvr.com/files/13setupassetbundle1.jpg)
 Select your new prefab in the file browser under /prefabs. In the preview window (default lower right) you will see your ship and at the bottom will be a dropdown labeled AssetBundle [None]. Click the dropdown and select New Asset Bundle and enter in asset pack name of your new ship. Sometimes it gets stuck after you create a new one and you need to click out and back in order to type. Once you have given a name, you can now assign your prefab to that asset bundle.
 ![](http://battlegroupvr.com/files/13setupassetbundle2.jpg)
-Assign all your custom media (ship model, textures, sound fx) to this asset bundle by selecting it in the file browser and using the same dropdown to pick the new bundle.
+Assign all your custom media (ship model, textures, sound fx) to this asset bundle by selecting it in the file browser and using the same dropdown to pick the new bundle. **The Asset Bundle must be named the same as your shipClass.**
 
 ### 14) Export your asset bundle
 ![](http://battlegroupvr.com/files/14exportassetbundle.jpg)
