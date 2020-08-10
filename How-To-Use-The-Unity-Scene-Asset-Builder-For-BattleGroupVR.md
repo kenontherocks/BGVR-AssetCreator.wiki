@@ -55,9 +55,9 @@ Create a new material (Universal Render Pipeline/Lit) and attach the base textur
 Assign the completed material to the mesh by dragging onto the model in the scene or on the left hierarchy. You may have to repeat this process if the mesh is setup with multiple materials.
 
 ### 5) Size up your model
-![](http://battlegroupvr.com/files/5sizing-cubev2.jpg)
+![](http://battlegroupvr.com/files/5createsizingcube.jpg)
 Find out how long your ship is supposed to be, each unit within Unity is 1 meter. For example, the Recusant destroyer is 1187m long. Create a new cube in the root of the hierarchy (Right-click in the object list window, 3d Object -> Cube), then center it and change its Z-axis to the target length. You can use this cube as a measuring stick.
-![](http://battlegroupvr.com/files/5sizing-cube2v2.jpg)
+![](http://battlegroupvr.com/files/5sizemeshtocube.jpg)
 Now scale your model inside of "body" to the appropriate scale and position so that it's center of gravity lines up with the center of the measuring cube. You can change the position, rotation, and scale of anything inside of "body" but not "body" itself.
 
 ### 6) Position your engine flares
