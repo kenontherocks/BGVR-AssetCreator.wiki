@@ -31,7 +31,7 @@ Unzip the model pack, and copy all the contents into the /workspace folder withi
 Go to /prefabs folder and duplicate one of the ships (CTRL+D) and rename it to your new ship. Then double-click on this new clone to open it up for editing.
 
 ### 4) Load your model into the new prefab
-![](http://battlegroupvr.com/files/4loadmodelbody.jpg)
+
 Drag your model file from /workspace/yournewship into the edit prefab scene, preferably at the bottom of the hierarchy in the root. Attach your new material to the model.
 
 The prefab structure looks like this:
