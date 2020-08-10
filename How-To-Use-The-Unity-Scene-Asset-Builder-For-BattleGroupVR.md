@@ -24,7 +24,7 @@ You will need to make sure the model format is in something Unity can accept, th
 
 ### 2) Bring the model into Unity along with all of its textures
 ![](http://battlegroupvr.com/files/2copyfiles.jpg)
-Unzip the model pack, and copy all the contents into the /workspace folder within the project, you can create a new folder there for this specific ship. Make sure the textures are copied as well. Create a new material (Universal Render Pipeline/Lit) and attach the base texture, normal maps, emissions if it has any to the new material.
+Unzip the model pack, and copy all the contents into the /workspace folder within the project, you can create a new folder there for this specific ship. Make sure the textures are copied as well.
 
 ### 3) Use one of the premade ships as a template
 ![](http://battlegroupvr.com/files/3duplicateship.jpg)
@@ -47,6 +47,12 @@ ROOT (yournewship) = this contains the ship stats script and all the colliders.
   * turret2
   * turret3
   * engine
+
+### 4B) Setup new material
+![](http://battlegroupvr.com/files/4bcreatenewmaterial.jpg)
+Create a new material (Universal Render Pipeline/Lit) and attach the base texture, normal maps, emissions if it has any to the new material.
+![](http://battlegroupvr.com/files/4cmaterialsassign.jpg)
+Assign the completed material to the mesh by dragging onto the model in the scene or on the left hierarchy. You may have to repeat this process if the mesh is setup with multiple materials.
 
 ### 5) Size up your model
 ![](http://battlegroupvr.com/files/5sizing-cube.jpg)
