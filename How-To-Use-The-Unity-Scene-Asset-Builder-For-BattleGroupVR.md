@@ -23,7 +23,7 @@ In these examples, I got them off SketchFab: https://sketchfab.com/3d-models/rec
 You will need to make sure the model format is in something Unity can accept, this is FBX, OBJ or 3DS usually.
 
 ### 2) Bring the model into Unity along with all of its textures
-![](http://battlegroupvr.com/files/2copyfiles.jpg)
+![](http://battlegroupvr.com/files/2copyfilesv2.jpg)
 Unzip the model pack, and copy all the contents into the /workspace folder within the project, you can create a new folder there for this specific ship. Make sure the textures are copied as well.
 
 ### 3) Use one of the premade ships as a template
