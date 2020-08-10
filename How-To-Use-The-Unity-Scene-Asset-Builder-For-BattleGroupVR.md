@@ -10,22 +10,28 @@ https://unity3d.com/get-unity/download/archive
 ### 3) Unzip the BGVR-AssetsCreator into a folder of your choice
 ### 4) Open the project in Unity
 
+![](http://battlegroupvr.com/files/0open-unity.jpg)
+
 In the default project, there are two examples (munificent frigate and recusant destroyer from Star Wars) found under /prefabs. The goal of this scene is to set up ship models and input the information needed to then bundle them into a Unity Asset Bundle to be opened by BattleGroupVR.
 
 # Setting Up Your First Ship
 A ship is currently made up of a 3D model, a material that contains the textures, engine particle flares, placeholder objects for bridge and weapons/components, and a general information unity script for the ship's stats.
 
 ### 1) Download a model from somewhere
+![](http://battlegroupvr.com/files/1download-model.jpg)
 In these examples, I got them off SketchFab: https://sketchfab.com/3d-models/recusant-class-destroyer-bc9b60e91bfd4dc5bf73c86940c8ca8e
 You will need to make sure the model format is in something Unity can accept, this is FBX, OBJ or 3DS usually.
 
 ### 2) Bring the model into Unity along with all of its textures
+![](http://battlegroupvr.com/files/2copyfiles.jpg)
 Unzip the model pack, and copy all the contents into the /workspace folder within the project, you can create a new folder there for this specific ship. Make sure the textures are copied as well. Create a new material (Universal Render Pipeline/Lit) and attach the base texture, normal maps, emissions if it has any to the new material.
 
 ### 3) Use one of the premade ships as a template
+![](http://battlegroupvr.com/files/3duplicateship.jpg)
 Go to /prefabs folder and duplicate one of the ships (CTRL+D) and rename it to your new ship. Then double-click on this new clone to open it up for editing.
 
 ### 4) Load your model into the new prefab
+![](http://battlegroupvr.com/files/4loadmodelbody.jpg)
 Drag your model file from /workspace/yournewship into the edit prefab scene, preferably at the bottom of the hierarchy in the root. Attach your new material to the model.
 
 The prefab structure looks like this:
@@ -43,42 +49,52 @@ ROOT (yournewship) = this contains the ship stats script and all the colliders.
   * engine
 
 ### 5) Size up your model
-Find out how long your ship is supposed to be, each unit within Unity is 1 meter. For example, the Recusant destroyer is 1187m long. Create a new cube in the root of the hierarchy (Right-click in the object list window, 3d Object -> Cube), then center it and change its Z-axis to the target length. You can use this cube as a measuring stick. Now scale your model inside of "body" to the appropriate scale and position so that it's center of gravity lines up with the center of the measuring cube. You can change the position, rotation, and scale of anything inside of "body" but not "body" itself.
+![](http://battlegroupvr.com/files/5sizing-cube.jpg)
+Find out how long your ship is supposed to be, each unit within Unity is 1 meter. For example, the Recusant destroyer is 1187m long. Create a new cube in the root of the hierarchy (Right-click in the object list window, 3d Object -> Cube), then center it and change its Z-axis to the target length. You can use this cube as a measuring stick.
+![](http://battlegroupvr.com/files/5sizing-cube2.jpg)
+Now scale your model inside of "body" to the appropriate scale and position so that it's center of gravity lines up with the center of the measuring cube. You can change the position, rotation, and scale of anything inside of "body" but not "body" itself.
 
 ### 6) Position your engine flares
+![](http://battlegroupvr.com/files/6engine-flares.jpg)
 Reposition the "engineflare" object to be the center of where the engine noise would come from. Then the individual particle flares can be positioned as needed. There is a script on each flare to scale the effect. Also, see /default assets for other types of flares and the default engine noise. Create/clone as needed.
 
 ### 7) Position the bridgeplaceholder
+![](http://battlegroupvr.com/files/7bridgepos.jpg)
 Position the "bridgeplaceholder" where the bridge would be attached. Its best to place it a bit forward and above of where it would actually be since you do not want the bridge to be attached inside the model (unless the ship model does not have any inward facing polys).
 
 ### 8) Setup weapons and components
+![](http://battlegroupvr.com/files/8setupturrets.jpg)
 Copy/delete and reposition the ship components within "weaponsetup". Each placeholder has a script that defines what kind of slot this is, its firing arc if it is a turret and replacement sound effects. Weapons can be oriented in any direction/orientation and that would be its starting zero arc position. Use the default equipment to select the weapon that starts in this slot when spawned, otherwise, it will be empty until a user configs it. Must be the exact proper name that appears in the default in-game Equipment select list. Comprehensive list to come. Custom weapons also in the future.
 
 ### 9) Link your placeholders and fill out the ship stats
+![](http://battlegroupvr.com/files/9linkup.jpg)
 In the root object, there is a ShipStats component that will need to be filled out. Hover over each of the variable names for a tooltip of requirements. Link the engineflare, bridgeplaceholder, weaponsetup, and body to the corresponding variables by dragging and dropping the object from the hierarchy list into the inspector slot.
 
 ### 10) Add box colliders
+![](http://battlegroupvr.com/files/10setupcolliders.jpg)
 In the root there will be several box collider unity components. Delete/add/edit them to line up with the general profile of your ship model. Only use box colliders. They don't have to be super accurate, the general shape will be fine.
 
 ### 11) Save your ship prefab
+![](http://battlegroupvr.com/files/11saveprefab.jpg)
 The prefab exit window should be a save button or just hit CTRL+S. Exit out of prefab exit mode by clicking the back arrow above the root of your prefab hierarchy window.
 
 ### 12) Preview Screenshot
+![](http://battlegroupvr.com/files/12screenshot.jpg)
 Take a screenshot of your new ship to use as the preview image, it should be less the 1MB, PNG and square. There is a script in the "screenshot camera" in Ship Setup Scene that kinda does this but it's not very good. It should be named yourasset-preview.png and be placed next to your final asset bundle file.
 
 ### 13) Setup your asset bundle
-Select your new prefab in the file browser under /prefabs. In the preview window (default lower right) you will see your ship and at the bottom will be a dropdown labeled AssetBundle [None]. Click the dropdown and select New Asset Bundle and enter in asset pack name of your new ship. Sometimes it gets stuck after you create a new one and you need to click out and back in order to type. Once you have given a name, you can now assign your prefab to that asset bundle. Assign all your custom media (ship model, textures, sound fx) to this asset bundle by selecting it in the file browser and using the same dropdown to pick the new bundle.
+![](http://battlegroupvr.com/files/13setupassetbundle1.jpg)
+Select your new prefab in the file browser under /prefabs. In the preview window (default lower right) you will see your ship and at the bottom will be a dropdown labeled AssetBundle [None]. Click the dropdown and select New Asset Bundle and enter in asset pack name of your new ship. Sometimes it gets stuck after you create a new one and you need to click out and back in order to type. Once you have given a name, you can now assign your prefab to that asset bundle.
+![](http://battlegroupvr.com/files/13setupassetbundle2.jpg)
+Assign all your custom media (ship model, textures, sound fx) to this asset bundle by selecting it in the file browser and using the same dropdown to pick the new bundle.
 
-### 14) Set your export path
-Under /Editor, you will find a script called BGVR_Asset_Builder.cs, edit this file with any text editor. You will see a line that reads:
-BuildPipeline.BuildAssetBundles(@"C:\Users\[YOURUSER]\AppData\LocalLow\SpaceOwl Games\BattleGroupVR\customassets", BuildAssetBundleOptions.ChunkBasedCompression, BuildTarget.StandaloneWindows64);
-Change the [YOURUSER] to your computer user if you want to use the default path. You will need to create the /customassets folder within your BattleGroupVR directory. Save this file with the new export path.
-
-### 15) Export your asset bundle
+### 14) Export your asset bundle
+![](http://battlegroupvr.com/files/14exportassetbundle.jpg)
 In the folder /prefab, right-click your finished ship prefab, AssetBundles -> Build AssetBundles From Selection.
 This will compile your new asset and export it out to BGVR-AssetCreator\AssetBundles\Windows. The folder should automatically open once it is finished.
 Copy/move the Asset Bundle which will be named after your prefab with no extension along with your preview image to a new folder within BattleGroupVR/customassets/yournewship
 
+![](http://battlegroupvr.com/files/15movetofolder.jpg)
 So you should have:
 ...SpaceOwl Games\BattleGroupVR\customassets\yourship\yourshipasset
 ...SpaceOwl Games\BattleGroupVR\customassets\yourship\yourshipasset-preview.png
