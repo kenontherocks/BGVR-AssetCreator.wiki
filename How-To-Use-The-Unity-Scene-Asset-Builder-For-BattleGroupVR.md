@@ -63,30 +63,35 @@ In the root there will be several box collider unity components. Delete/add/edit
 ### 11) Save your ship prefab
 The prefab exit window should be a save button or just hit CTRL+S. Exit out of prefab exit mode by clicking the back arrow above the root of your prefab hierarchy window.
 
-### 12) Setup your asset bundle
+### 12) Preview Screenshot
+Take a screenshot of your new ship to use as the preview image, it should be less the 1MB, PNG and square. There is a script in the "screenshot camera" in Ship Setup Scene that kinda does this but it's not very good. It should be named yourasset-preview.png and be placed next to your final asset bundle file.
+
+### 13) Setup your asset bundle
 Select your new prefab in the file browser under /prefabs. In the preview window (default lower right) you will see your ship and at the bottom will be a dropdown labeled AssetBundle [None]. Click the dropdown and select New Asset Bundle and enter in asset pack name of your new ship. Sometimes it gets stuck after you create a new one and you need to click out and back in order to type. Once you have given a name, you can now assign your prefab to that asset bundle. Assign all your custom media (ship model, textures, sound fx) to this asset bundle by selecting it in the file browser and using the same dropdown to pick the new bundle.
 
-### 13) Set your export path
+### 14) Set your export path
 Under /Editor, you will find a script called BGVR_Asset_Builder.cs, edit this file with any text editor. You will see a line that reads:
 BuildPipeline.BuildAssetBundles(@"C:\Users\[YOURUSER]\AppData\LocalLow\SpaceOwl Games\BattleGroupVR\customassets", BuildAssetBundleOptions.ChunkBasedCompression, BuildTarget.StandaloneWindows64);
 Change the [YOURUSER] to your computer user if you want to use the default path. You will need to create the /customassets folder within your BattleGroupVR directory. Save this file with the new export path.
 
-### 14) Export your asset bundle
-In the Unity Editor, under Assets menu, at the bottom will be "Export BGVR Asset Bundle", click that. Check your .../BattleGroupVR/customassets folder for the new files. It will also export the example ships since they exist as asset bundles in this project, you can remove those asset bundles from the asset dropdown when comfortable. Each asset bundle will create two files, the asset bundle itself which looks just like a file named after it with no extension, and a manifest file. Take these two files and put them in a folder. So you should have:
-...SpaceOwl Games\BattleGroupVR\customassets\yourship\yourshipassetbundle
-...SpaceOwl Games\BattleGroupVR\customassets\yourship\yourshipassetbundle.manifest
+### 15) Export your asset bundle
+In the folder /prefab, right-click your finished ship prefab, AssetBundles -> Build AssetBundles From Selection.
+This will compile your new asset and export it out to BGVR-AssetCreator\AssetBundles\Windows. The folder should automatically open once it is finished.
+Copy/move the Asset Bundle which will be named after your prefab with no extension along with your preview image to a new folder within BattleGroupVR/customassets/yournewship
+
+So you should have:
+...SpaceOwl Games\BattleGroupVR\customassets\yourship\yourshipasset
+...SpaceOwl Games\BattleGroupVR\customassets\yourship\yourshipasset-preview.png
 Anything not within a folder just in the root of /customassets will not be loaded.
 
-# Loading Your Ship In Game
+# Loading Your Ship In-Game
 Now that you have exported your asset bundle to the correct path, time to fire up the game and see if this works
 
-### 1) Start up BattleGroupVR
+### 1) Startup BattleGroupVR
 ### 2) Start a Skirmish editor
 ### 3) Above the ship list will be a button called "custom", click this
 ### 4) If you did everything correctly, your ships will appear as items to select like any other ship
 ### 5) Configure them and place them on the map and the rest is as usual.
-
-Note: No asset thumbnail preview yet. Custom ship configuration not tested. Saving custom ships in Skirmish currently broken.
 
 
 # Troubleshooting - this ain't working, wtf
