@@ -134,3 +134,6 @@ Turret base will spawn exactly where the center of the placeholder object is so 
 
 ### My weapons are not loaded as I have it set up in the prefab or my weapon sounds are not loading
 Make sure your weapon/component objects are unpacked in your ship prefab and that any shared sound fx is not in any asset bundle.
+
+### My preview image is not showing up, wtf
+The image must be in the same folder as the asset bundle and be named the same with "preview-" prefix. So if your ship asset bundle is called "eaglefive", then your preview image must be "preview-eagleone.png" and be in the same folder as "eaglefive" assetbundle, which should be in C:\Users\[YOURNAME]\AppData\LocalLow\SpaceOwl Games\BattleGroupVR\customassets\eaglefive\
