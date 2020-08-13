@@ -71,6 +71,7 @@ Position the "bridgeplaceholder" where the bridge would be attached. Its best to
 ### 8) Setup weapons and components
 ![](http://battlegroupvr.com/files/8setupturretsv2.jpg)
 Copy/delete and reposition the ship components within "weaponsetup". Each placeholder has a script that defines what kind of slot this is, its firing arc if it is a turret and replacement sound effects. Weapons can be oriented in any direction/orientation and that would be its starting zero arc position. Use the default equipment to select the weapon that starts in this slot when spawned, otherwise, it will be empty until a user configs it. Must be the exact proper name that appears in the default in-game Equipment select list. Comprehensive list to come. Custom weapons also in the future.
+Unpack all the component prefabs by right-clicking the blue prefabs in the hierarchy and selecting "Unpack All".
 
 ### 9) Link your placeholders and fill out the ship stats
 ![](http://battlegroupvr.com/files/9linkup.jpg)
@@ -131,3 +132,5 @@ It's either missing materials or the shader for the materials is not URP. Make s
 ### My turrets are not touching the model, wtf
 Turret base will spawn exactly where the center of the placeholder object is so it may be a scale or rotation issue
 
+### My weapons are not loaded as I have it set up in the prefab or my weapon sounds are not loading
+Make sure your weapon/component objects are unpacked in your ship prefab and that any shared sound fx is not in any asset bundle.
