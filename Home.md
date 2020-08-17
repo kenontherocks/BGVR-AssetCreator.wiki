@@ -1,1 +1,2 @@
-Welcome to the BGVR-AssetCreator wiki!
+# Welcome to the BGVR-AssetCreator wiki!
+Getting started: [https://github.com/kenontherocks/BGVR-AssetCreator/wiki/How-To-Use-The-Unity-Scene-Asset-Builder-For-BattleGroupVR](https://github.com/kenontherocks/BGVR-AssetCreator/wiki/How-To-Use-The-Unity-Scene-Asset-Builder-For-BattleGroupVR)
