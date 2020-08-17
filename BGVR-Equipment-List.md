@@ -1,6 +1,6 @@
 # List Of Equipment Names For Use With Component Slots Modding
 
-##Turrets
+## Turrets
 * Light Cannon Turret - small cannon turret
 * Medium Cannon Turret - medium cannon turret
 * Heavy Cannon Turret - large cannon turret
@@ -13,7 +13,7 @@
 * Medium Ion Cannon Turret - medium turret
 * Point Defense Laser Turret - small turret
 
-##Launcher Slot
+## Launcher Slot
 * Medium Missile Launcher - medium missile launcher
 * Striker Missile Launcher - medium missile launcher
 * Rocket Launcher - medium missile launcher
