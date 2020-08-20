@@ -77,6 +77,13 @@ Custom weapons also in the future. Unpack all the component prefabs by right-cli
 ![](http://battlegroupvr.com/files/9linkup.jpg)
 In the root object, there is a ShipStats component that will need to be filled out. Hover over each of the variable names for a tooltip of requirements. Link the engineflare, bridgeplaceholder, weaponsetup, and body to the corresponding variables by dragging and dropping the object from the hierarchy list into the inspector slot. **The shipClass must be named the same as your Asset Bundle package.** So if your shipclass="recusantdestroyer", then your asset bundle will also be named "recusantdestroyer".
 
+### Balance Sheet
+Use this BALANCE SHEET for an idea of the numbers used in the regular game so your ship is not too OP:
+[https://docs.google.com/spreadsheets/d/1k7wmlSfdkfWYe98p-h_Dfdj7WkhHc9AcPeDcw2-qatQ/edit?usp=sharing](https://docs.google.com/spreadsheets/d/1k7wmlSfdkfWYe98p-h_Dfdj7WkhHc9AcPeDcw2-qatQ/edit?usp=sharing)
+Try to keep active abilities to less than 3 per ship. As the hand menu only has room for 3 + 1 captain ability. There is an overflow hand menu tab that shows more but it is not ideal.
+
+Be sure to set the ship's size XYZ, this is used to determine the shield bubble around the ship as well as a few other things.
+
 ### 10) Add box colliders
 ![](http://battlegroupvr.com/files/10setupcolliders.jpg)
 In the root there will be several box collider unity components. Delete/add/edit them to line up with the general profile of your ship model. Only use box colliders. They don't have to be super accurate, the general shape will be fine.
@@ -117,6 +124,15 @@ Now that you have exported your asset bundle to the correct path, time to fire u
 ### 5) Configure them and place them on the map and the rest is as usual.
 
 
+# Loading Your Ship In-Game
+Once you have your ship configured properly and it's ready to be shared with the universe you can post your creation to the STEAM Workshop.
+
+### 1) From the lobby, enter WORKSHOP
+### 2) On the right-side panel, there will be a button for "local assets". This will access your /customassets folder.
+### 3) All your ships will be loaded in the center, select the one you wish to publish.
+### 4) On the left-hand side it will show the details of your asset and a big UPLOAD button. Once the upload completes it should show up in "browse" in a few minutes. The upload button will now change to "update" when you want to update the files. Others will now be able to subscribe and download your asset for use in their skirmishes.
+
+
 # Troubleshooting - this ain't working, wtf
 Here are some things to check if something is not working right.
 
@@ -132,11 +148,14 @@ It's either missing materials or the shader for the materials is not URP. Make s
 ### My turrets are not touching the model, wtf
 Turret base will spawn exactly where the center of the placeholder object is so it may be a scale or rotation issue
 
-### My weapons are not loaded as I have it set up in the prefab or my weapon sounds are not loading
+### My weapons are not loaded as I have it set up in the prefab or my weapon sounds are not loading, wtf
 Make sure your weapon/component objects are unpacked in your ship prefab and that any shared sound fx is not in any asset bundle.
 
 ### My preview image is not showing up, wtf
 The image must be in the same folder as the asset bundle and be named the same with "preview-" prefix. So if your ship asset bundle is called "eaglefive", then your preview image must be "preview-eagleone.png" and be in the same folder as "eaglefive" assetbundle, which should be in C:\Users\[YOURNAME]\AppData\LocalLow\SpaceOwl Games\BattleGroupVR\customassets\eaglefive\
+
+### My shield arcs are tiny/huge, wtf
+Be sure to set the ship's size XYZ in the ShipStats root object, this is used to determine the shield bubble around the ship as well as a few other things.
 
 # Join the Discord
 Modding support: https://discord.gg/4aCZ56W
