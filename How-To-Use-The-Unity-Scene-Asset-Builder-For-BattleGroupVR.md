@@ -137,3 +137,6 @@ Make sure your weapon/component objects are unpacked in your ship prefab and tha
 
 ### My preview image is not showing up, wtf
 The image must be in the same folder as the asset bundle and be named the same with "preview-" prefix. So if your ship asset bundle is called "eaglefive", then your preview image must be "preview-eagleone.png" and be in the same folder as "eaglefive" assetbundle, which should be in C:\Users\[YOURNAME]\AppData\LocalLow\SpaceOwl Games\BattleGroupVR\customassets\eaglefive\
+
+# Join the Discord
+Modding support: https://discord.gg/4aCZ56W
