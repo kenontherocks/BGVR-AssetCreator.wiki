@@ -1,5 +1,5 @@
 # Getting Setup
-This is a super bare-bones instruction on how to create a custom ship, more documentation to come. This assumes some basic familiarity with the Unity Editor.
+This is a super bare-bones instruction on how to create a custom ship, more documentation to come. This assumes some basic familiarity with the Unity Editor. Questions or issues please let me know in the Discord: https://discord.gg/4aCZ56W
 
 ### 1) Download the BGVR-AssetsCreator.zip
 https://github.com/kenontherocks/BGVR-AssetCreator/archive/master.zip
