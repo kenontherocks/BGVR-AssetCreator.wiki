@@ -124,7 +124,7 @@ Now that you have exported your asset bundle to the correct path, time to fire u
 ### 5) Configure them and place them on the map and the rest is as usual.
 
 
-# Loading Your Ship In-Game
+# Loading Your Ship To The Steam Workshop
 Once you have your ship configured properly and it's ready to be shared with the universe you can post your creation to the STEAM Workshop.
 
 ### 1) From the lobby, enter WORKSHOP
