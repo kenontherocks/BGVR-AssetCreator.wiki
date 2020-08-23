@@ -60,4 +60,4 @@ Use the name in before the "-" in the Equipment Setup - Defaultcomponent setting
 * Bomber Launch Bay - small/active/bay
 * Fighter Launch Bay - small/active/bay
 
-Note about squadron launch bays: In the Equipment Setup (Script) the "Miscinfo" should be "onedir", "wide", or "tall". Wide and tall are the double sided bays used for the escort and fleet carriers who launch out of both sides of its direction, most purposes use "onedir" for single direction launch bay out of the front of the component.
+**Note about squadron launch bays:** In the Equipment Setup (Script) the "Miscinfo" should be "onedir", "wide", or "tall". Wide and tall are the double sided bays used for the escort and fleet carriers who launch out of both sides of its direction, most purposes use "onedir" for single direction launch bay out of the front of the component.
