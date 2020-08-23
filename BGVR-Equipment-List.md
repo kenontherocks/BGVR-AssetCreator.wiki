@@ -1,5 +1,5 @@
 # List Of Equipment Names For Use With Component Slots Modding
-Use the name in between the "" in the Equipment Setup - Defaultcomponent setting. Everything after the "-" is the component's tags for reference for setting the type and size, not required.
+Use the name in before the "-" in the Equipment Setup - Defaultcomponent setting. Everything after the "-" is the component's tags for reference for setting the type and size, not required.
 
 ## Turrets
 * Light Cannon Turret - small cannon turret
