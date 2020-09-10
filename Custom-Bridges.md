@@ -14,7 +14,7 @@ Replace the contents of CabinHull with the visual models for the custom bridge. 
 
 ### 3) Position the player prefab
 ![](http://battlegroupvr.com/files/bridge/playerplaceholder.jpg)
-Position the player prefab, this will be replaced with the real player area, the size of the floor should be accurate to the size in-game.
+Position the player prefab, this will be replaced with the real player area, the size of the floor should be accurate to the size in-game. The player location should be as close to 0,0,0 as possible.
 ![](http://battlegroupvr.com/files/bridge/playeringame.jpg)
 
 ### 3) Position the bridge screens
