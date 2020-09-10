@@ -1,8 +1,11 @@
 # Getting Setup
 This is a super bare-bones instruction on how to create a custom ship, more documentation to come. This assumes some basic familiarity with the Unity Editor. Questions or issues please let me know in the Discord: https://discord.gg/4aCZ56W
 
+Leytra has made a template and video explaining the process: https://www.youtube.com/watch?v=2jrUw9ZpNzk
+
 ### 1) Download the BGVR-AssetsCreator.zip
 https://github.com/kenontherocks/BGVR-AssetCreator/archive/master.zip
+If you want to keep up to date, use GIT CLONE to download instead and GIT PULL to easily update whenever a new version comes out, assumes basic knowledge of GIT.
 
 ### 2) Download and install Unity 2019.3
 https://unity3d.com/get-unity/download/archive
@@ -84,10 +87,16 @@ Try to keep active abilities to less than 3 per ship. As the hand menu only has 
 
 Be sure to set the ship's size XYZ, this is used to determine the shield bubble around the ship as well as a few other things.
 
+### Signing your creation
+![](http://battlegroupvr.com/files/autosign.jpg)
+If you want to protect your assetbundle and only allow your STEAM account to upload to the workshop, you can bind your steam account id by entering your STEAMUSERID or clicking the AUTOSIGN which will lookup your ID (you must be connected to STEAM). A blank or zero bind id will allow anyone to upload this asset to the workshop.
+
 ### 10) Add box colliders
 ![](http://battlegroupvr.com/files/10setupcolliders.jpg)
 In the root there will be several box collider unity components. Delete/add/edit them to line up with the general profile of your ship model. Only use box colliders. They don't have to be super accurate, the general shape will be fine.
-
+![](http://battlegroupvr.com/files/subcolliders.jpg)
+If you need to rotate colliders, create a subfolder in the hierarchy within the body, and use empty game objects with colliders to make better shapes.
+ 
 ### 11) Save your ship prefab
 ![](http://battlegroupvr.com/files/11saveprefab.jpg)
 The prefab exit window should be a save button or just hit CTRL+S. Exit out of prefab exit mode by clicking the back arrow above the root of your prefab hierarchy window.
