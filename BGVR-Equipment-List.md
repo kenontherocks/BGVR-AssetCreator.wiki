@@ -61,3 +61,17 @@ Use the name in before the "-" in the Equipment Setup - Defaultcomponent setting
 * Fighter Launch Bay - small/active/bay
 
 **Note about squadron launch bays:** In the Equipment Setup (Script) the "Miscinfo" should be "onedir", "wide", or "tall". Wide and tall are the double sided bays used for the escort and fleet carriers who launch out of both sides of its direction, most purposes use "onedir" for single direction launch bay out of the front of the component.
+
+## Special Equipment
+These are the special weapon found in each ship. **Select "special" when setting up the Equipment Setup**, all other information will be irrelevant since special weapons are hard mounted and do not get translated through a slot, thus you cannot switch them out in Ship Config.
+* Torpedo Launcher - corvette
+* Shield Hack - science vessel
+* Particle Cannon - light cruiser
+* Missile Swarm - artillery cruiser
+* Missile Barrage - heavy cruiser
+* Missile Redirect - escort frigate
+* Lancer Beam - assault frigate
+* Gravity Well - interdictor
+* Fleet Coordination - command ship
+* EMP Missile Launcher - destroyer
+* EMP Nova - battlecruiser
