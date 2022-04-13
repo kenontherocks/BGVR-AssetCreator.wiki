@@ -149,7 +149,9 @@ Here are some things to check if something is not working right.
 ### My model is pink in the editor, wtf
 Make sure Unity is using the Universal Render Pipeline and all the materials are upgraded:
 Unity 2019.3:
+
 edit -> project settings -> graphics -> scriptable render pipeline settings - make sure the URP asset is assigned, if not create one.
+
 edit -> render settings -> universal pipeline -> upgrade all project materials to URP
 
 ### My model is pink in the game, wtf
