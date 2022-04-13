@@ -31,7 +31,7 @@ Unzip the model pack, and copy all the contents into the /workspace folder withi
 
 ### 3) Use one of the premade ships as a template
 ![](http://battlegroupvr.com/files/3duplicateship.jpg)
-Go to /prefabs folder and duplicate one of the ships (CTRL+D) and rename it to your new ship. Then double-click on this new clone to open it up for editing.
+Go to /prefabs folder and duplicate one of the ship prefabs (CTRL+D) and rename it to your new ship. Then double-click on this new clone to open the prefab up for editing.
 
 ### 4) Load your model into the new prefab
 ![](http://battlegroupvr.com/files/4loadmodelbodyprefab.jpg)
@@ -39,7 +39,7 @@ Drag your model file from /workspace/yournewship into the edit prefab scene, pre
 
 The prefab structure looks like this:
 ROOT (yournewship) = this contains the ship stats script and all the colliders.
-* body = container for your model, needs to be positioned, rotated and scaled to 0,0,0.
+* body = container for your model, transform needs to be default - positioned, rotated to 0,0,0, scaled to 1,1,1.
   * yourmodelgoeshere = drag your model into this location as a child of body
 * bridgeplaceholder = this is a placeholder object to represent where the bridge will be attached
 * engineflare = this is the parent object for the engine flares, this holds the audio clip and source for the engine noise
