@@ -150,7 +150,7 @@ Here are some things to check if something is not working right.
 Make sure Unity is using the Universal Render Pipeline and all the materials are upgraded:
 Unity 2019.3:
 
-edit -> project settings -> graphics -> scriptable render pipeline settings - make sure the URP asset is assigned, if not create one.
+edit -> project settings -> graphics -> scriptable render pipeline settings - make sure the URP asset is assigned, if not create one. [How to create URP asset in Unity](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@7.1/manual/configuring-universalrp-for-use.html)
 
 edit -> render settings -> universal pipeline -> upgrade all project materials to URP
 
@@ -164,7 +164,7 @@ Turret base will spawn exactly where the center of the placeholder object is so 
 Make sure your weapon/component objects are unpacked in your ship prefab and that any shared sound fx is not in any asset bundle.
 
 ### My preview image is not showing up, wtf
-The image must be in the same folder as the asset bundle and be named the same with "preview-" prefix. So if your ship asset bundle is called "eaglefive", then your preview image must be "preview-eagleone.png" and be in the same folder as "eaglefive" assetbundle, which should be in C:\Users\[YOURNAME]\AppData\LocalLow\SpaceOwl Games\BattleGroupVR\customassets\eaglefive\
+The image must be in the same folder as the asset bundle and be named the same with "preview-" prefix. So if your ship asset bundle is called "eaglefive", then your preview image must be "preview-eaglefive.png" and be in the same folder as "eaglefive" assetbundle, which should be in C:\Users\[YOURNAME]\AppData\LocalLow\SpaceOwl Games\BattleGroupVR\customassets\eaglefive\
 
 ### My shield arcs are tiny/huge, wtf
 Be sure to set the ship's size XYZ in the ShipStats root object, this is used to determine the shield bubble around the ship as well as a few other things.
